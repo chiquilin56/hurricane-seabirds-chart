@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inland share of seabird records: storm year vs. baseline years</title>
+<style>
+  :root { --ink:#222; --muted:#666; --grid:#e4e4e4; --base:#b4b4b4; --accent:#0b5cad; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { font: 13px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         color: var(--ink); background: #fff; }
+  #app { display: flex; flex-direction: column; height: 100%; padding: 8px 10px 6px; }
+  header { flex: none; }
+  h1 { font-size: 15px; margin: 0 0 2px; font-weight: 650; }
+  .sub { color: var(--muted); font-size: 12px; margin: 0 0 6px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; margin-bottom: 6px; }
+  .group { display: inline-flex; align-items: center; gap: 6px; }
+  .group > .lbl { color: var(--muted); font-size: 12px; }
+  .btns { display: inline-flex; }
+  button.opt { font: inherit; font-size: 12px; padding: 3px 10px; border: 1px solid #bbb; background: #fff;
+               color: var(--ink); cursor: pointer; margin-left: -1px; }
+  button.opt:first-child { border-radius: 4px 0 0 4px; margin-left: 0; }
+  button.opt:last-child  { border-radius: 0 4px 4px 0; }
+  button.opt:hover { background: #f1f5fa; }
+  button.opt[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; z-index: 1; position: relative; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+  .legend span { display: inline-flex; align-items: center; gap: 4px; }
+  #chart { position: relative; flex: 1 1 auto; min-height: 0; overflow-y: auto; scrollbar-gutter: stable; }
+  svg { display: block; max-width: 100%; }
+  .sp-label { font-size: 12.5px; font-weight: 650; fill: var(--ink); }
+  .sp-sum   { font-size: 11.5px; fill: var(--muted); }
+  .axis text { font-size: 11px; fill: #555; }
+  .axis .domain { display: none; }
+  .axis line { stroke: #bbb; }
+  .dot { cursor: pointer; transition: opacity .15s; }
+  .dot.dim { opacity: .18; }
+  footer { flex: none; color: var(--muted); font-size: 11px; padding-top: 4px; }
+  #tip { position: fixed; pointer-events: none; opacity: 0; z-index: 10; max-width: 240px;
+         background: rgba(255,255,255,.98); border: 1px solid #aaa; border-radius: 4px; padding: 6px 8px;
+         font-size: 12px; box-shadow: 0 2px 6px rgba(0,0,0,.18); transition: opacity .1s; }
+  #tip .muted { color: var(--muted); }
+  .error { color: #a00; padding: 12px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1 id="title">Inland share of records: storm year vs. baseline years</h1>
+    <p class="sub" id="subtitle"></p>
+    <div class="controls" id="controls">
+      <div class="group" id="storm-group" role="group" aria-label="Storm"><span class="lbl">Storm</span><span class="btns" id="storm-buttons"></span></div>
+      <div class="group" id="thr-group" role="group" aria-label="Inland threshold"><span class="lbl">Inland means more than</span><span class="btns" id="thr-buttons"></span><span class="lbl">from the coast</span></div>
+    </div>
+    <div class="legend" id="legend"></div>
+  </header>
+  <main id="chart" aria-live="polite"></main>
+  <footer id="note"></footer>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script>
+// ---------------------------------------------------------------------------------------------
+// Figure 1 (interactive): percent of records far inland, storm year vs. each baseline year.
+// Data file: share_by_year.csv (written by export_for_tableau.R). See DATA_URL / EMBEDDED_CSV below for ways to supply it.
+// Optional URL parameters:  ?storm=Harvey&threshold=25
+// ---------------------------------------------------------------------------------------------
+
+// Where the data comes from. The page tries these in order and uses the first one that works:
+//   1. DATA_URL      a full https address of the CSV, for example a GitHub gist "Raw" link
+//   2. share_by_year.csv in the same folder as this file
+//   3. EMBEDDED_CSV  the TEXT of the CSV pasted between the backticks (not a web address)
+const DATA_URL = "";
+const EMBEDDED_CSV = ``;
+
+const STORMS        = ["Irene", "Harvey", "Idalia"];
+const SPECIES_ORDER = ["Sooty Tern", "Magnificent Frigatebird", "Bridled Tern", "Brown Pelican", "Northern Cardinal"];
+const COLORS = {   // Okabe-Ito, same colors as the R figures
+  "Sooty Tern": "#D55E00", "Magnificent Frigatebird": "#0072B2", "Bridled Tern": "#009E73",
+  "Brown Pelican": "#CC79A7", "Northern Cardinal": "#E69F00"
+};
+const BASE_FILL = "#b4b4b4";
+const REQUIRED = ["storm", "year", "tier", "species_common", "species_group", "n", "n_inland",
+                  "pct_inland", "ci_low", "ci_high", "threshold_km"];
+
+const fmt1   = d3.format(".1f");
+const fmtInt = d3.format(",");
+
+const chart = document.getElementById("chart");
+const tip   = document.getElementById("tip");
+// Settings you can change
+const FIXED_THRESHOLD        = 25;      // km from the coast that counts as "inland"
+const SHOW_THRESHOLD_BUTTONS = false;   // true brings back the 25 / 50 / 100 km buttons
+
+const state = { storm: "Harvey", threshold: FIXED_THRESHOLD };
+let data = [];
+
+// URL parameters (only useful if the host passes the query string through to this page)
+const params = new URLSearchParams(window.location.search);
+// Linked mode: ?storm=Harvey&controls=off hides the storm buttons, so a dashboard selector can pick the storm
+// (the dashboard builds this URL, and the page redraws for that storm when it loads).
+const linked = params.get("controls") === "off";
+if (params.get("storm")) state.storm = params.get("storm");
+if (SHOW_THRESHOLD_BUTTONS && params.get("threshold")) state.threshold = +params.get("threshold");
+
+// ---------- data loading ---------------------------------------------------------------------
+// Turn CSV text into rows. Handles a leading byte-order mark and comma, semicolon or tab delimiters
+// (Excel in some regions saves "CSV" files with semicolons).
+function parseTable(text) {
+  text = text.replace(/^\uFEFF/, "").trim();
+  const first = text.split(/\r?\n/, 1)[0] || "";
+  const delim = [",", ";", "\t"].map(c => [c, first.split(c).length]).sort((a, b) => b[1] - a[1])[0][0];
+  const raw = d3.dsvFormat(delim).parseRows(text);
+  if (raw.length < 2) return [];
+  const header = raw[0].map(h => h.trim());
+  return raw.slice(1).map(r => d3.autoType(Object.fromEntries(header.map((h, i) => [h, r[i]]))));
+}
+
+async function loadData() {
+  const sources = [];
+  if (DATA_URL.trim()) sources.push({ label: "DATA_URL", get: () => d3.text(DATA_URL.trim()) });
+  sources.push({ label: "share_by_year.csv (same folder)", get: () => d3.text("share_by_year.csv") });
+  if (EMBEDDED_CSV.trim()) sources.push({ label: "EMBEDDED_CSV", get: async () => EMBEDDED_CSV });
+
+  const problems = [];
+  for (const src of sources) {
+    try {
+      const rows = parseTable(await src.get());
+      const cols = rows.length ? Object.keys(rows[0]) : [];
+      const missing = REQUIRED.filter(c => !cols.includes(c));
+      if (rows.length && !missing.length) return rows;
+      problems.push(rows.length
+        ? `${src.label}: missing columns [${missing.join(", ")}]. Columns found: [${cols.slice(0, 15).join(", ")}]`
+        : `${src.label}: no data rows found`);
+    } catch (e) {
+      problems.push(`${src.label}: could not be loaded (${e.message})`);
+    }
+  }
+  if (/^https?:\/\//i.test(EMBEDDED_CSV.trim()))
+    problems.push("EMBEDDED_CSV contains a web address. Put the address in DATA_URL instead; EMBEDDED_CSV is for the CSV text itself.");
+  throw new Error(problems.join("  |  "));
+}
+
+// ---------- controls and legend --------------------------------------------------------------
+function buildButtons(containerId, values, label, key) {
+  const box = document.getElementById(containerId);
+  box.innerHTML = "";
+  values.forEach(v => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "opt"; b.textContent = label(v);
+    b.addEventListener("click", () => { state[key] = v; updateButtons(); render(); });
+    b.dataset.value = v;
+    box.appendChild(b);
+  });
+}
+function updateButtons() {
+  document.querySelectorAll("#storm-buttons button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.value === String(state.storm))));
+  document.querySelectorAll("#thr-buttons button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.value === state.threshold)));
+}
+function buildLegend() {
+  const sym = (type, fill, size) =>
+    `<svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><path d="${d3.symbol().type(type).size(size)()}" fill="${fill}" stroke="#555" stroke-width="0.8"/></svg>`;
+  document.getElementById("legend").innerHTML =
+    `<span>${sym(d3.symbolCircle, "#444", 90)} Storm year (colored by species)</span>` +
+    `<span>${sym(d3.symbolCircle, BASE_FILL, 50)} Baseline years (hover for details)</span>`;
+}
+
+// ---------- layout helpers -------------------------------------------------------------------
+// Spread overlapping dots vertically so every year stays visible (deterministic, small beeswarm)
+function swarm(items, x, yLimit) {
+  const nodes = items.map((d, i) => ({
+    d, r: d.tier === "Storm year" ? 7.5 : 5,
+    x: x(d.pct_inland), y: (i - (items.length - 1) / 2) * 2
+  }));
+  const sim = d3.forceSimulation(nodes)
+    .randomSource(d3.randomLcg(7))
+    .force("x", d3.forceX(n => x(n.d.pct_inland)).strength(1))
+    .force("y", d3.forceY(0).strength(0.08))
+    .force("collide", d3.forceCollide(n => n.r + 1.3))
+    .stop();
+  for (let i = 0; i < 160; i++) sim.tick();
+  nodes.forEach(n => { n.x = x(n.d.pct_inland); n.y = Math.max(-yLimit, Math.min(yLimit, n.y)); });
+  // draw baseline dots first so the storm-year dot sits on top
+  return nodes.sort((a, b) => (a.d.tier === "Storm year") - (b.d.tier === "Storm year"));
+}
+function symbolPath(n) {
+  const area = Math.PI * n.r * n.r;
+  return d3.symbol().type(d3.symbolCircle).size(area)();   // every dot is a circle; the tier shows in the tooltip
+}
+
+// ---------- tooltip --------------------------------------------------------------------------
+function tipHtml(d) {
+  const eff = (d.tier !== "Storm year" && typeof d.effort_ratio === "number")
+    ? `<div class="muted">Birding effort: ${d.effort_ratio.toFixed(2)}&times; the storm year</div>` : "";
+  return `<strong>${d.species_common}</strong><br>${d.year} &middot; ${d.tier}` +
+         `<br>${fmtInt(d.n_inland)} of ${fmtInt(d.n)} records inland (${fmt1(d.pct_inland)}%)` +
+         `<br><span class="muted">95% interval ${fmt1(d.ci_low)}&ndash;${fmt1(d.ci_high)}%</span>${eff}`;
+}
+function showTip(event, d) {
+  tip.innerHTML = tipHtml(d);
+  tip.style.opacity = 1;
+  const pad = 12, w = tip.offsetWidth, h = tip.offsetHeight;
+  let left = event.clientX + pad, top = event.clientY + pad;
+  if (left + w > window.innerWidth - 4)  left = event.clientX - w - pad;
+  if (top  + h > window.innerHeight - 4) top  = event.clientY - h - pad;
+  tip.style.left = Math.max(4, left) + "px";
+  tip.style.top  = Math.max(4, top)  + "px";
+}
+function hideTip() { tip.style.opacity = 0; }
+
+// ---------- main render (called on load, on any control change, and whenever the box resizes) ----
+function render() {
+  const rows = data.filter(d => d.storm === state.storm && d.threshold_km === state.threshold);
+  const width  = Math.max(280, Math.floor(chart.clientWidth) || 600);
+  const narrow = width < 560;
+
+  document.getElementById("title").textContent =
+    `${state.storm}: inland share of records, storm year vs. baseline years`;
+  document.getElementById("subtitle").textContent =
+    `Percent of ${state.storm}-window records more than ${state.threshold} km from the coast. Hover a dot for details.`;
+  //document.getElementById("note").textContent =
+    //`Intervals are 95% Wilson intervals. Baseline years were screened for tropical cyclones near the US coast ` +
+    //`(clean: 400+ km away; near miss: 100-400 km). The baseline percentage pools the baseline years shown. ` +
+    //`Irene's window ends Sep 1 to exclude Lee. ` +
+    //`Source: eBird observations via GBIF; storm tracks from HURDAT2.`;
+
+  const svg = d3.select(chart).selectAll("svg").data([null]).join("svg");
+  svg.selectAll("*").remove();
+  const species = SPECIES_ORDER.filter(s => rows.some(r => r.species_common === s));
+  if (!species.length) { svg.attr("width", width).attr("height", 40);
+    svg.append("text").attr("x", 8).attr("y", 24).text("No data for this selection."); return; }
+
+  const m = { top: 6, right: narrow ? 12 : 18, bottom: 30, left: narrow ? 12 : 18 };
+  const labelH = narrow ? 34 : 20;
+  const stripH = narrow ? 50 : 56;
+  const blockH = labelH + stripH;
+  const height = m.top + species.length * blockH + m.bottom;
+  svg.attr("width", width).attr("height", height).attr("viewBox", `0 0 ${width} ${height}`)
+     .attr("role", "img")
+     .attr("aria-label", `Dot plot of percent of records inland for ${state.storm}, storm year versus baseline years, by species`);
+
+  const x = d3.scaleLinear().domain([0, 100]).range([m.left, width - m.right]);
+  const ticks = x.ticks(narrow ? 4 : 5);
+  const bgLayer = svg.append("g");
+  const gridLayer = svg.append("g");
+  const content = svg.append("g");
+  const ciHover = svg.append("g").style("pointer-events", "none");
+
+  // light background behind the reference species
+  species.forEach((sp, i) => {
+    if (rows.find(r => r.species_common === sp).species_group === "Reference")
+      bgLayer.append("rect").attr("x", 0).attr("y", m.top + i * blockH).attr("width", width)
+             .attr("height", blockH).attr("fill", "#f5f5f5");
+  });
+  // vertical gridlines
+  ticks.forEach(t => gridLayer.append("line").attr("x1", x(t)).attr("x2", x(t))
+      .attr("y1", m.top).attr("y2", height - m.bottom).attr("stroke", "#e4e4e4"));
+  // x axis
+  svg.append("g").attr("class", "axis").attr("transform", `translate(0,${height - m.bottom + 4})`)
+     .call(d3.axisBottom(x).tickValues(ticks).tickFormat(t => t + "%").tickSizeOuter(0));
+
+  species.forEach((sp, i) => {
+    const items  = rows.filter(r => r.species_common === sp);
+    const y0     = m.top + i * blockH;
+    const mid    = y0 + labelH + stripH / 2;
+    const isRef  = items[0].species_group === "Reference";
+    const storm  = items.find(d => d.tier === "Storm year");
+    const base   = items.filter(d => d.tier !== "Storm year");
+    const bn = d3.sum(base, d => d.n), bi = d3.sum(base, d => d.n_inland);
+
+    content.append("text").attr("class", "sp-label").attr("x", m.left).attr("y", y0 + 14)
+           .text(sp + (isRef ? " (reference)" : ""));
+    const stormTxt = storm ? `Storm year ${fmt1(storm.pct_inland)}% (${fmtInt(storm.n_inland)}/${fmtInt(storm.n)})` : "";
+    const baseTxt  = bn ? `Baseline ${fmt1(100 * bi / bn)}% (${fmtInt(bi)}/${fmtInt(bn)})` : "";
+    if (narrow) {
+      content.append("text").attr("class", "sp-sum").attr("x", m.left).attr("y", y0 + 28)
+             .text(width >= 400 ? [stormTxt, baseTxt].filter(Boolean).join("  |  ") : stormTxt);
+    } else {
+      content.append("text").attr("class", "sp-sum").attr("x", width - m.right).attr("y", y0 + 14)
+             .attr("text-anchor", "end").text([stormTxt, baseTxt].filter(Boolean).join("   |   "));
+    }
+    content.append("line").attr("x1", m.left).attr("x2", width - m.right).attr("y1", mid).attr("y2", mid)
+           .attr("stroke", "#d0d0d0");
+
+    const nodes = swarm(items, x, stripH / 2 - 8);
+    nodes.forEach(n => { n.cy = mid + n.y; n.sp = sp; });
+
+    // storm-year interval, always visible
+    const sn = nodes.find(n => n.d.tier === "Storm year");
+    if (sn) content.append("line").attr("x1", x(sn.d.ci_low)).attr("x2", x(sn.d.ci_high))
+                   .attr("y1", sn.cy).attr("y2", sn.cy).attr("stroke", "#444").attr("stroke-width", 1.6)
+                   .attr("stroke-linecap", "round");
+
+    const dots = content.selectAll(null).data(nodes).join("g")
+      .attr("class", "dot").attr("transform", n => `translate(${n.x},${n.cy})`);
+    dots.append("path").attr("d", symbolPath)
+        .attr("fill", n => n.d.tier === "Storm year" ? COLORS[sp] : BASE_FILL)
+        .attr("stroke", n => n.d.tier === "Storm year" ? "#222" : "#666")
+        .attr("stroke-width", n => n.d.tier === "Storm year" ? 1 : 0.7);
+    dots.attr("role", "img")
+        .attr("aria-label", n => `${n.d.species_common}, ${n.d.year}: ${n.d.n_inland} of ${n.d.n} records inland`);
+  });
+
+  // interaction: tooltip, same-year highlight, interval for the hovered dot
+  const everyDot = content.selectAll(".dot");
+  everyDot
+    .on("pointerenter pointermove", (event, n) => {
+      showTip(event, n.d);
+      everyDot.classed("dim", o => o.d.year !== n.d.year);
+      ciHover.selectAll("*").remove();
+      ciHover.append("line").attr("x1", x(n.d.ci_low)).attr("x2", x(n.d.ci_high))
+             .attr("y1", n.cy).attr("y2", n.cy).attr("stroke", "#444").attr("stroke-width", 1.6)
+             .attr("stroke-linecap", "round");
+    })
+    .on("pointerleave", () => { hideTip(); everyDot.classed("dim", false); ciHover.selectAll("*").remove(); });
+}
+
+// ---------- start-up ---------------------------------------------------------------------------
+loadData().then(rows => {
+  data = rows;
+  const storms = STORMS.filter(s => data.some(d => d.storm === s));
+  const thresholds = [...new Set(data.map(d => d.threshold_km))].sort((a, b) => a - b);
+  if (!storms.includes(state.storm))         state.storm = storms[0];
+  if (!thresholds.includes(state.threshold)) state.threshold = thresholds[0];
+
+  document.getElementById("storm-group").hidden = linked;
+  document.getElementById("thr-group").hidden   = !SHOW_THRESHOLD_BUTTONS;
+  document.getElementById("controls").hidden    = linked && !SHOW_THRESHOLD_BUTTONS;
+  if (!linked)                 buildButtons("storm-buttons", storms, s => s, "storm");
+  if (SHOW_THRESHOLD_BUTTONS)  buildButtons("thr-buttons", thresholds, t => t + " km", "threshold");
+  buildLegend();
+  updateButtons();
+  render();
+
+  let raf = null;   // redraw whenever the embedded box changes size
+  new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(render); }).observe(chart);
+}).catch(err => {
+  const p = document.createElement("p");
+  p.className = "error"; p.textContent = err.message;
+  chart.replaceChildren(p);
+});
+</script>
+</body>
+</html>
