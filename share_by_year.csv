@@ -1,0 +1,238 @@
+storm,year,tier,species,n,n_inland,threshold_km,species_common,species_group,cardinal_n,effort_ratio,pct_inland,ci_low,ci_high,year_label
+Harvey,2013,Baseline: clean,Onychoprion anaethetus,5,0,25,Bridled Tern,Focal seabird,18878,0.5,0,0,43.4,2013
+Harvey,2014,Baseline: near miss,Onychoprion anaethetus,36,0,25,Bridled Tern,Focal seabird,21663,0.58,0,0,9.6,2014
+Harvey,2015,Baseline: clean,Onychoprion anaethetus,128,0,25,Bridled Tern,Focal seabird,28846,0.77,0,0,2.9,2015
+Harvey,2017,Storm year,Onychoprion anaethetus,111,0,25,Bridled Tern,Focal seabird,37619,1,0,0,3.3,2017 (storm)
+Harvey,2022,Baseline: clean,Onychoprion anaethetus,292,0,25,Bridled Tern,Focal seabird,94230,2.5,0,0,1.3,2022
+Harvey,2024,Baseline: clean,Onychoprion anaethetus,121,0,25,Bridled Tern,Focal seabird,109014,2.9,0,0,3.1,2024
+Harvey,2013,Baseline: clean,Fregata magnificens,208,1,25,Magnificent Frigatebird,Focal seabird,18878,0.5,0.5,0.1,2.7,2013
+Harvey,2014,Baseline: near miss,Fregata magnificens,252,0,25,Magnificent Frigatebird,Focal seabird,21663,0.58,0,0,1.5,2014
+Harvey,2015,Baseline: clean,Fregata magnificens,269,0,25,Magnificent Frigatebird,Focal seabird,28846,0.77,0,0,1.4,2015
+Harvey,2017,Storm year,Fregata magnificens,661,173,25,Magnificent Frigatebird,Focal seabird,37619,1,26.2,23,29.7,2017 (storm)
+Harvey,2022,Baseline: clean,Fregata magnificens,394,0,25,Magnificent Frigatebird,Focal seabird,94230,2.5,0,0,1,2022
+Harvey,2024,Baseline: clean,Fregata magnificens,484,1,25,Magnificent Frigatebird,Focal seabird,109014,2.9,0.2,0,1.2,2024
+Harvey,2013,Baseline: clean,Onychoprion fuscatus,5,0,25,Sooty Tern,Focal seabird,18878,0.5,0,0,43.4,2013
+Harvey,2014,Baseline: near miss,Onychoprion fuscatus,4,0,25,Sooty Tern,Focal seabird,21663,0.58,0,0,49,2014
+Harvey,2015,Baseline: clean,Onychoprion fuscatus,88,0,25,Sooty Tern,Focal seabird,28846,0.77,0,0,4.2,2015
+Harvey,2017,Storm year,Onychoprion fuscatus,155,60,25,Sooty Tern,Focal seabird,37619,1,38.7,31.4,46.6,2017 (storm)
+Harvey,2022,Baseline: clean,Onychoprion fuscatus,307,0,25,Sooty Tern,Focal seabird,94230,2.5,0,0,1.2,2022
+Harvey,2024,Baseline: clean,Onychoprion fuscatus,236,0,25,Sooty Tern,Focal seabird,109014,2.9,0,0,1.6,2024
+Harvey,2013,Baseline: clean,Pelecanus occidentalis,1176,37,25,Brown Pelican,Reference,18878,0.5,3.1,2.3,4.3,2013
+Harvey,2014,Baseline: near miss,Pelecanus occidentalis,1372,9,25,Brown Pelican,Reference,21663,0.58,0.7,0.3,1.2,2014
+Harvey,2015,Baseline: clean,Pelecanus occidentalis,1624,5,25,Brown Pelican,Reference,28846,0.77,0.3,0.1,0.7,2015
+Harvey,2017,Storm year,Pelecanus occidentalis,2352,30,25,Brown Pelican,Reference,37619,1,1.3,0.9,1.8,2017 (storm)
+Harvey,2022,Baseline: clean,Pelecanus occidentalis,4095,53,25,Brown Pelican,Reference,94230,2.5,1.3,1,1.7,2022
+Harvey,2024,Baseline: clean,Pelecanus occidentalis,4105,54,25,Brown Pelican,Reference,109014,2.9,1.3,1,1.7,2024
+Harvey,2013,Baseline: clean,Cardinalis cardinalis,18878,13740,25,Northern Cardinal,Reference,18878,0.5,72.8,72.1,73.4,2013
+Harvey,2014,Baseline: near miss,Cardinalis cardinalis,21663,15237,25,Northern Cardinal,Reference,21663,0.58,70.3,69.7,70.9,2014
+Harvey,2015,Baseline: clean,Cardinalis cardinalis,28846,20672,25,Northern Cardinal,Reference,28846,0.77,71.7,71.1,72.2,2015
+Harvey,2017,Storm year,Cardinalis cardinalis,37619,27181,25,Northern Cardinal,Reference,37619,1,72.3,71.8,72.7,2017 (storm)
+Harvey,2022,Baseline: clean,Cardinalis cardinalis,94230,70797,25,Northern Cardinal,Reference,94230,2.5,75.1,74.9,75.4,2022
+Harvey,2024,Baseline: clean,Cardinalis cardinalis,109014,80766,25,Northern Cardinal,Reference,109014,2.9,74.1,73.8,74.3,2024
+Idalia,2015,Baseline: clean,Onychoprion anaethetus,133,0,25,Bridled Tern,Focal seabird,28783,0.28,0,0,2.8,2015
+Idalia,2022,Baseline: clean,Onychoprion anaethetus,252,0,25,Bridled Tern,Focal seabird,95036,0.92,0,0,1.5,2022
+Idalia,2023,Storm year,Onychoprion anaethetus,216,18,25,Bridled Tern,Focal seabird,103801,1,8.3,5.3,12.8,2023 (storm)
+Idalia,2024,Baseline: near miss,Onychoprion anaethetus,163,0,25,Bridled Tern,Focal seabird,113746,1.1,0,0,2.3,2024
+Idalia,2015,Baseline: clean,Fregata magnificens,336,0,25,Magnificent Frigatebird,Focal seabird,28783,0.28,0,0,1.1,2015
+Idalia,2022,Baseline: clean,Fregata magnificens,413,1,25,Magnificent Frigatebird,Focal seabird,95036,0.92,0.2,0,1.4,2022
+Idalia,2023,Storm year,Fregata magnificens,977,79,25,Magnificent Frigatebird,Focal seabird,103801,1,8.1,6.5,10,2023 (storm)
+Idalia,2024,Baseline: near miss,Fregata magnificens,566,1,25,Magnificent Frigatebird,Focal seabird,113746,1.1,0.2,0,1,2024
+Idalia,2015,Baseline: clean,Onychoprion fuscatus,114,0,25,Sooty Tern,Focal seabird,28783,0.28,0,0,3.3,2015
+Idalia,2022,Baseline: clean,Onychoprion fuscatus,268,0,25,Sooty Tern,Focal seabird,95036,0.92,0,0,1.4,2022
+Idalia,2023,Storm year,Onychoprion fuscatus,280,24,25,Sooty Tern,Focal seabird,103801,1,8.6,5.8,12.4,2023 (storm)
+Idalia,2024,Baseline: near miss,Onychoprion fuscatus,183,0,25,Sooty Tern,Focal seabird,113746,1.1,0,0,2.1,2024
+Idalia,2015,Baseline: clean,Pelecanus occidentalis,1678,5,25,Brown Pelican,Reference,28783,0.28,0.3,0.1,0.7,2015
+Idalia,2022,Baseline: clean,Pelecanus occidentalis,4084,26,25,Brown Pelican,Reference,95036,0.92,0.6,0.4,0.9,2022
+Idalia,2023,Storm year,Pelecanus occidentalis,5863,40,25,Brown Pelican,Reference,103801,1,0.7,0.5,0.9,2023 (storm)
+Idalia,2024,Baseline: near miss,Pelecanus occidentalis,4333,43,25,Brown Pelican,Reference,113746,1.1,1,0.7,1.3,2024
+Idalia,2015,Baseline: clean,Cardinalis cardinalis,28783,20756,25,Northern Cardinal,Reference,28783,0.28,72.1,71.6,72.6,2015
+Idalia,2022,Baseline: clean,Cardinalis cardinalis,95036,71179,25,Northern Cardinal,Reference,95036,0.92,74.9,74.6,75.2,2022
+Idalia,2023,Storm year,Cardinalis cardinalis,103801,77921,25,Northern Cardinal,Reference,103801,1,75.1,74.8,75.3,2023 (storm)
+Idalia,2024,Baseline: near miss,Cardinalis cardinalis,113746,84450,25,Northern Cardinal,Reference,113746,1.1,74.2,74,74.5,2024
+Irene,2009,Baseline: near miss,Onychoprion anaethetus,7,0,25,Bridled Tern,Focal seabird,5505,0.75,0,0,35.4,2009
+Irene,2010,Baseline: near miss,Onychoprion anaethetus,1,0,25,Bridled Tern,Focal seabird,6641,0.91,0,0,79.3,2010
+Irene,2011,Storm year,Onychoprion anaethetus,118,0,25,Bridled Tern,Focal seabird,7315,1,0,0,3.2,2011 (storm)
+Irene,2013,Baseline: near miss,Onychoprion anaethetus,5,0,25,Bridled Tern,Focal seabird,12873,1.76,0,0,43.4,2013
+Irene,2014,Baseline: near miss,Onychoprion anaethetus,36,0,25,Bridled Tern,Focal seabird,15849,2.17,0,0,9.6,2014
+Irene,2015,Baseline: clean,Onychoprion anaethetus,115,0,25,Bridled Tern,Focal seabird,20238,2.77,0,0,3.2,2015
+Irene,2009,Baseline: near miss,Fregata magnificens,29,0,25,Magnificent Frigatebird,Focal seabird,5505,0.75,0,0,11.7,2009
+Irene,2010,Baseline: near miss,Fregata magnificens,71,0,25,Magnificent Frigatebird,Focal seabird,6641,0.91,0,0,5.1,2010
+Irene,2011,Storm year,Fregata magnificens,43,1,25,Magnificent Frigatebird,Focal seabird,7315,1,2.3,0.4,12.1,2011 (storm)
+Irene,2013,Baseline: near miss,Fregata magnificens,167,0,25,Magnificent Frigatebird,Focal seabird,12873,1.76,0,0,2.2,2013
+Irene,2014,Baseline: near miss,Fregata magnificens,173,0,25,Magnificent Frigatebird,Focal seabird,15849,2.17,0,0,2.2,2014
+Irene,2015,Baseline: clean,Fregata magnificens,215,0,25,Magnificent Frigatebird,Focal seabird,20238,2.77,0,0,1.8,2015
+Irene,2009,Baseline: near miss,Onychoprion fuscatus,8,0,25,Sooty Tern,Focal seabird,5505,0.75,0,0,32.4,2009
+Irene,2011,Storm year,Onychoprion fuscatus,184,40,25,Sooty Tern,Focal seabird,7315,1,21.7,16.4,28.2,2011 (storm)
+Irene,2013,Baseline: near miss,Onychoprion fuscatus,3,0,25,Sooty Tern,Focal seabird,12873,1.76,0,0,56.2,2013
+Irene,2014,Baseline: near miss,Onychoprion fuscatus,4,0,25,Sooty Tern,Focal seabird,15849,2.17,0,0,49,2014
+Irene,2015,Baseline: clean,Onychoprion fuscatus,88,0,25,Sooty Tern,Focal seabird,20238,2.77,0,0,4.2,2015
+Irene,2009,Baseline: near miss,Pelecanus occidentalis,391,14,25,Brown Pelican,Reference,5505,0.75,3.6,2.1,5.9,2009
+Irene,2010,Baseline: near miss,Pelecanus occidentalis,512,8,25,Brown Pelican,Reference,6641,0.91,1.6,0.8,3.1,2010
+Irene,2011,Storm year,Pelecanus occidentalis,539,6,25,Brown Pelican,Reference,7315,1,1.1,0.5,2.4,2011 (storm)
+Irene,2013,Baseline: near miss,Pelecanus occidentalis,869,32,25,Brown Pelican,Reference,12873,1.76,3.7,2.6,5.2,2013
+Irene,2014,Baseline: near miss,Pelecanus occidentalis,1010,1,25,Brown Pelican,Reference,15849,2.17,0.1,0,0.6,2014
+Irene,2015,Baseline: clean,Pelecanus occidentalis,1128,0,25,Brown Pelican,Reference,20238,2.77,0,0,0.3,2015
+Irene,2009,Baseline: near miss,Cardinalis cardinalis,5505,3957,25,Northern Cardinal,Reference,5505,0.75,71.9,70.7,73.1,2009
+Irene,2010,Baseline: near miss,Cardinalis cardinalis,6641,4751,25,Northern Cardinal,Reference,6641,0.91,71.5,70.4,72.6,2010
+Irene,2011,Storm year,Cardinalis cardinalis,7315,5364,25,Northern Cardinal,Reference,7315,1,73.3,72.3,74.3,2011 (storm)
+Irene,2013,Baseline: near miss,Cardinalis cardinalis,12873,9395,25,Northern Cardinal,Reference,12873,1.76,73,72.2,73.7,2013
+Irene,2014,Baseline: near miss,Cardinalis cardinalis,15849,11153,25,Northern Cardinal,Reference,15849,2.17,70.4,69.7,71.1,2014
+Irene,2015,Baseline: clean,Cardinalis cardinalis,20238,14398,25,Northern Cardinal,Reference,20238,2.77,71.1,70.5,71.8,2015
+Harvey,2013,Baseline: clean,Onychoprion anaethetus,5,0,50,Bridled Tern,Focal seabird,18878,0.5,0,0,43.4,2013
+Harvey,2014,Baseline: near miss,Onychoprion anaethetus,36,0,50,Bridled Tern,Focal seabird,21663,0.58,0,0,9.6,2014
+Harvey,2015,Baseline: clean,Onychoprion anaethetus,128,0,50,Bridled Tern,Focal seabird,28846,0.77,0,0,2.9,2015
+Harvey,2017,Storm year,Onychoprion anaethetus,111,0,50,Bridled Tern,Focal seabird,37619,1,0,0,3.3,2017 (storm)
+Harvey,2022,Baseline: clean,Onychoprion anaethetus,292,0,50,Bridled Tern,Focal seabird,94230,2.5,0,0,1.3,2022
+Harvey,2024,Baseline: clean,Onychoprion anaethetus,121,0,50,Bridled Tern,Focal seabird,109014,2.9,0,0,3.1,2024
+Harvey,2013,Baseline: clean,Fregata magnificens,208,0,50,Magnificent Frigatebird,Focal seabird,18878,0.5,0,0,1.8,2013
+Harvey,2014,Baseline: near miss,Fregata magnificens,252,0,50,Magnificent Frigatebird,Focal seabird,21663,0.58,0,0,1.5,2014
+Harvey,2015,Baseline: clean,Fregata magnificens,269,0,50,Magnificent Frigatebird,Focal seabird,28846,0.77,0,0,1.4,2015
+Harvey,2017,Storm year,Fregata magnificens,661,169,50,Magnificent Frigatebird,Focal seabird,37619,1,25.6,22.4,29,2017 (storm)
+Harvey,2022,Baseline: clean,Fregata magnificens,394,0,50,Magnificent Frigatebird,Focal seabird,94230,2.5,0,0,1,2022
+Harvey,2024,Baseline: clean,Fregata magnificens,484,0,50,Magnificent Frigatebird,Focal seabird,109014,2.9,0,0,0.8,2024
+Harvey,2013,Baseline: clean,Onychoprion fuscatus,5,0,50,Sooty Tern,Focal seabird,18878,0.5,0,0,43.4,2013
+Harvey,2014,Baseline: near miss,Onychoprion fuscatus,4,0,50,Sooty Tern,Focal seabird,21663,0.58,0,0,49,2014
+Harvey,2015,Baseline: clean,Onychoprion fuscatus,88,0,50,Sooty Tern,Focal seabird,28846,0.77,0,0,4.2,2015
+Harvey,2017,Storm year,Onychoprion fuscatus,155,60,50,Sooty Tern,Focal seabird,37619,1,38.7,31.4,46.6,2017 (storm)
+Harvey,2022,Baseline: clean,Onychoprion fuscatus,307,0,50,Sooty Tern,Focal seabird,94230,2.5,0,0,1.2,2022
+Harvey,2024,Baseline: clean,Onychoprion fuscatus,236,0,50,Sooty Tern,Focal seabird,109014,2.9,0,0,1.6,2024
+Harvey,2013,Baseline: clean,Pelecanus occidentalis,1176,35,50,Brown Pelican,Reference,18878,0.5,3,2.1,4.1,2013
+Harvey,2014,Baseline: near miss,Pelecanus occidentalis,1372,6,50,Brown Pelican,Reference,21663,0.58,0.4,0.2,1,2014
+Harvey,2015,Baseline: clean,Pelecanus occidentalis,1624,4,50,Brown Pelican,Reference,28846,0.77,0.2,0.1,0.6,2015
+Harvey,2017,Storm year,Pelecanus occidentalis,2352,26,50,Brown Pelican,Reference,37619,1,1.1,0.8,1.6,2017 (storm)
+Harvey,2022,Baseline: clean,Pelecanus occidentalis,4095,45,50,Brown Pelican,Reference,94230,2.5,1.1,0.8,1.5,2022
+Harvey,2024,Baseline: clean,Pelecanus occidentalis,4105,53,50,Brown Pelican,Reference,109014,2.9,1.3,1,1.7,2024
+Harvey,2013,Baseline: clean,Cardinalis cardinalis,18878,12456,50,Northern Cardinal,Reference,18878,0.5,66,65.3,66.7,2013
+Harvey,2014,Baseline: near miss,Cardinalis cardinalis,21663,13680,50,Northern Cardinal,Reference,21663,0.58,63.1,62.5,63.8,2014
+Harvey,2015,Baseline: clean,Cardinalis cardinalis,28846,18714,50,Northern Cardinal,Reference,28846,0.77,64.9,64.3,65.4,2015
+Harvey,2017,Storm year,Cardinalis cardinalis,37619,24738,50,Northern Cardinal,Reference,37619,1,65.8,65.3,66.2,2017 (storm)
+Harvey,2022,Baseline: clean,Cardinalis cardinalis,94230,64526,50,Northern Cardinal,Reference,94230,2.5,68.5,68.2,68.8,2022
+Harvey,2024,Baseline: clean,Cardinalis cardinalis,109014,72822,50,Northern Cardinal,Reference,109014,2.9,66.8,66.5,67.1,2024
+Idalia,2015,Baseline: clean,Onychoprion anaethetus,133,0,50,Bridled Tern,Focal seabird,28783,0.28,0,0,2.8,2015
+Idalia,2022,Baseline: clean,Onychoprion anaethetus,252,0,50,Bridled Tern,Focal seabird,95036,0.92,0,0,1.5,2022
+Idalia,2023,Storm year,Onychoprion anaethetus,216,11,50,Bridled Tern,Focal seabird,103801,1,5.1,2.9,8.9,2023 (storm)
+Idalia,2024,Baseline: near miss,Onychoprion anaethetus,163,0,50,Bridled Tern,Focal seabird,113746,1.1,0,0,2.3,2024
+Idalia,2015,Baseline: clean,Fregata magnificens,336,0,50,Magnificent Frigatebird,Focal seabird,28783,0.28,0,0,1.1,2015
+Idalia,2022,Baseline: clean,Fregata magnificens,413,0,50,Magnificent Frigatebird,Focal seabird,95036,0.92,0,0,0.9,2022
+Idalia,2023,Storm year,Fregata magnificens,977,69,50,Magnificent Frigatebird,Focal seabird,103801,1,7.1,5.6,8.8,2023 (storm)
+Idalia,2024,Baseline: near miss,Fregata magnificens,566,0,50,Magnificent Frigatebird,Focal seabird,113746,1.1,0,0,0.7,2024
+Idalia,2015,Baseline: clean,Onychoprion fuscatus,114,0,50,Sooty Tern,Focal seabird,28783,0.28,0,0,3.3,2015
+Idalia,2022,Baseline: clean,Onychoprion fuscatus,268,0,50,Sooty Tern,Focal seabird,95036,0.92,0,0,1.4,2022
+Idalia,2023,Storm year,Onychoprion fuscatus,280,16,50,Sooty Tern,Focal seabird,103801,1,5.7,3.5,9.1,2023 (storm)
+Idalia,2024,Baseline: near miss,Onychoprion fuscatus,183,0,50,Sooty Tern,Focal seabird,113746,1.1,0,0,2.1,2024
+Idalia,2015,Baseline: clean,Pelecanus occidentalis,1678,5,50,Brown Pelican,Reference,28783,0.28,0.3,0.1,0.7,2015
+Idalia,2022,Baseline: clean,Pelecanus occidentalis,4084,15,50,Brown Pelican,Reference,95036,0.92,0.4,0.2,0.6,2022
+Idalia,2023,Storm year,Pelecanus occidentalis,5863,25,50,Brown Pelican,Reference,103801,1,0.4,0.3,0.6,2023 (storm)
+Idalia,2024,Baseline: near miss,Pelecanus occidentalis,4333,38,50,Brown Pelican,Reference,113746,1.1,0.9,0.6,1.2,2024
+Idalia,2015,Baseline: clean,Cardinalis cardinalis,28783,18760,50,Northern Cardinal,Reference,28783,0.28,65.2,64.6,65.7,2015
+Idalia,2022,Baseline: clean,Cardinalis cardinalis,95036,64843,50,Northern Cardinal,Reference,95036,0.92,68.2,67.9,68.5,2022
+Idalia,2023,Storm year,Cardinalis cardinalis,103801,71029,50,Northern Cardinal,Reference,103801,1,68.4,68.1,68.7,2023 (storm)
+Idalia,2024,Baseline: near miss,Cardinalis cardinalis,113746,76535,50,Northern Cardinal,Reference,113746,1.1,67.3,67,67.6,2024
+Irene,2009,Baseline: near miss,Onychoprion anaethetus,7,0,50,Bridled Tern,Focal seabird,5505,0.75,0,0,35.4,2009
+Irene,2010,Baseline: near miss,Onychoprion anaethetus,1,0,50,Bridled Tern,Focal seabird,6641,0.91,0,0,79.3,2010
+Irene,2011,Storm year,Onychoprion anaethetus,118,0,50,Bridled Tern,Focal seabird,7315,1,0,0,3.2,2011 (storm)
+Irene,2013,Baseline: near miss,Onychoprion anaethetus,5,0,50,Bridled Tern,Focal seabird,12873,1.76,0,0,43.4,2013
+Irene,2014,Baseline: near miss,Onychoprion anaethetus,36,0,50,Bridled Tern,Focal seabird,15849,2.17,0,0,9.6,2014
+Irene,2015,Baseline: clean,Onychoprion anaethetus,115,0,50,Bridled Tern,Focal seabird,20238,2.77,0,0,3.2,2015
+Irene,2009,Baseline: near miss,Fregata magnificens,29,0,50,Magnificent Frigatebird,Focal seabird,5505,0.75,0,0,11.7,2009
+Irene,2010,Baseline: near miss,Fregata magnificens,71,0,50,Magnificent Frigatebird,Focal seabird,6641,0.91,0,0,5.1,2010
+Irene,2011,Storm year,Fregata magnificens,43,1,50,Magnificent Frigatebird,Focal seabird,7315,1,2.3,0.4,12.1,2011 (storm)
+Irene,2013,Baseline: near miss,Fregata magnificens,167,0,50,Magnificent Frigatebird,Focal seabird,12873,1.76,0,0,2.2,2013
+Irene,2014,Baseline: near miss,Fregata magnificens,173,0,50,Magnificent Frigatebird,Focal seabird,15849,2.17,0,0,2.2,2014
+Irene,2015,Baseline: clean,Fregata magnificens,215,0,50,Magnificent Frigatebird,Focal seabird,20238,2.77,0,0,1.8,2015
+Irene,2009,Baseline: near miss,Onychoprion fuscatus,8,0,50,Sooty Tern,Focal seabird,5505,0.75,0,0,32.4,2009
+Irene,2011,Storm year,Onychoprion fuscatus,184,33,50,Sooty Tern,Focal seabird,7315,1,17.9,13.1,24.1,2011 (storm)
+Irene,2013,Baseline: near miss,Onychoprion fuscatus,3,0,50,Sooty Tern,Focal seabird,12873,1.76,0,0,56.2,2013
+Irene,2014,Baseline: near miss,Onychoprion fuscatus,4,0,50,Sooty Tern,Focal seabird,15849,2.17,0,0,49,2014
+Irene,2015,Baseline: clean,Onychoprion fuscatus,88,0,50,Sooty Tern,Focal seabird,20238,2.77,0,0,4.2,2015
+Irene,2009,Baseline: near miss,Pelecanus occidentalis,391,14,50,Brown Pelican,Reference,5505,0.75,3.6,2.1,5.9,2009
+Irene,2010,Baseline: near miss,Pelecanus occidentalis,512,7,50,Brown Pelican,Reference,6641,0.91,1.4,0.7,2.8,2010
+Irene,2011,Storm year,Pelecanus occidentalis,539,6,50,Brown Pelican,Reference,7315,1,1.1,0.5,2.4,2011 (storm)
+Irene,2013,Baseline: near miss,Pelecanus occidentalis,869,32,50,Brown Pelican,Reference,12873,1.76,3.7,2.6,5.2,2013
+Irene,2014,Baseline: near miss,Pelecanus occidentalis,1010,0,50,Brown Pelican,Reference,15849,2.17,0,0,0.4,2014
+Irene,2015,Baseline: clean,Pelecanus occidentalis,1128,0,50,Brown Pelican,Reference,20238,2.77,0,0,0.3,2015
+Irene,2009,Baseline: near miss,Cardinalis cardinalis,5505,3548,50,Northern Cardinal,Reference,5505,0.75,64.5,63.2,65.7,2009
+Irene,2010,Baseline: near miss,Cardinalis cardinalis,6641,4285,50,Northern Cardinal,Reference,6641,0.91,64.5,63.4,65.7,2010
+Irene,2011,Storm year,Cardinalis cardinalis,7315,4838,50,Northern Cardinal,Reference,7315,1,66.1,65,67.2,2011 (storm)
+Irene,2013,Baseline: near miss,Cardinalis cardinalis,12873,8533,50,Northern Cardinal,Reference,12873,1.76,66.3,65.5,67.1,2013
+Irene,2014,Baseline: near miss,Cardinalis cardinalis,15849,10018,50,Northern Cardinal,Reference,15849,2.17,63.2,62.5,64,2014
+Irene,2015,Baseline: clean,Cardinalis cardinalis,20238,13001,50,Northern Cardinal,Reference,20238,2.77,64.2,63.6,64.9,2015
+Harvey,2013,Baseline: clean,Onychoprion anaethetus,5,0,100,Bridled Tern,Focal seabird,18878,0.5,0,0,43.4,2013
+Harvey,2014,Baseline: near miss,Onychoprion anaethetus,36,0,100,Bridled Tern,Focal seabird,21663,0.58,0,0,9.6,2014
+Harvey,2015,Baseline: clean,Onychoprion anaethetus,128,0,100,Bridled Tern,Focal seabird,28846,0.77,0,0,2.9,2015
+Harvey,2017,Storm year,Onychoprion anaethetus,111,0,100,Bridled Tern,Focal seabird,37619,1,0,0,3.3,2017 (storm)
+Harvey,2022,Baseline: clean,Onychoprion anaethetus,292,0,100,Bridled Tern,Focal seabird,94230,2.5,0,0,1.3,2022
+Harvey,2024,Baseline: clean,Onychoprion anaethetus,121,0,100,Bridled Tern,Focal seabird,109014,2.9,0,0,3.1,2024
+Harvey,2013,Baseline: clean,Fregata magnificens,208,0,100,Magnificent Frigatebird,Focal seabird,18878,0.5,0,0,1.8,2013
+Harvey,2014,Baseline: near miss,Fregata magnificens,252,0,100,Magnificent Frigatebird,Focal seabird,21663,0.58,0,0,1.5,2014
+Harvey,2015,Baseline: clean,Fregata magnificens,269,0,100,Magnificent Frigatebird,Focal seabird,28846,0.77,0,0,1.4,2015
+Harvey,2017,Storm year,Fregata magnificens,661,134,100,Magnificent Frigatebird,Focal seabird,37619,1,20.3,17.4,23.5,2017 (storm)
+Harvey,2022,Baseline: clean,Fregata magnificens,394,0,100,Magnificent Frigatebird,Focal seabird,94230,2.5,0,0,1,2022
+Harvey,2024,Baseline: clean,Fregata magnificens,484,0,100,Magnificent Frigatebird,Focal seabird,109014,2.9,0,0,0.8,2024
+Harvey,2013,Baseline: clean,Onychoprion fuscatus,5,0,100,Sooty Tern,Focal seabird,18878,0.5,0,0,43.4,2013
+Harvey,2014,Baseline: near miss,Onychoprion fuscatus,4,0,100,Sooty Tern,Focal seabird,21663,0.58,0,0,49,2014
+Harvey,2015,Baseline: clean,Onychoprion fuscatus,88,0,100,Sooty Tern,Focal seabird,28846,0.77,0,0,4.2,2015
+Harvey,2017,Storm year,Onychoprion fuscatus,155,57,100,Sooty Tern,Focal seabird,37619,1,36.8,29.6,44.6,2017 (storm)
+Harvey,2022,Baseline: clean,Onychoprion fuscatus,307,0,100,Sooty Tern,Focal seabird,94230,2.5,0,0,1.2,2022
+Harvey,2024,Baseline: clean,Onychoprion fuscatus,236,0,100,Sooty Tern,Focal seabird,109014,2.9,0,0,1.6,2024
+Harvey,2013,Baseline: clean,Pelecanus occidentalis,1176,30,100,Brown Pelican,Reference,18878,0.5,2.6,1.8,3.6,2013
+Harvey,2014,Baseline: near miss,Pelecanus occidentalis,1372,2,100,Brown Pelican,Reference,21663,0.58,0.1,0,0.5,2014
+Harvey,2015,Baseline: clean,Pelecanus occidentalis,1624,0,100,Brown Pelican,Reference,28846,0.77,0,0,0.2,2015
+Harvey,2017,Storm year,Pelecanus occidentalis,2352,21,100,Brown Pelican,Reference,37619,1,0.9,0.6,1.4,2017 (storm)
+Harvey,2022,Baseline: clean,Pelecanus occidentalis,4095,37,100,Brown Pelican,Reference,94230,2.5,0.9,0.7,1.2,2022
+Harvey,2024,Baseline: clean,Pelecanus occidentalis,4105,41,100,Brown Pelican,Reference,109014,2.9,1,0.7,1.4,2024
+Harvey,2013,Baseline: clean,Cardinalis cardinalis,18878,10894,100,Northern Cardinal,Reference,18878,0.5,57.7,57,58.4,2013
+Harvey,2014,Baseline: near miss,Cardinalis cardinalis,21663,11899,100,Northern Cardinal,Reference,21663,0.58,54.9,54.3,55.6,2014
+Harvey,2015,Baseline: clean,Cardinalis cardinalis,28846,16378,100,Northern Cardinal,Reference,28846,0.77,56.8,56.2,57.3,2015
+Harvey,2017,Storm year,Cardinalis cardinalis,37619,22003,100,Northern Cardinal,Reference,37619,1,58.5,58,59,2017 (storm)
+Harvey,2022,Baseline: clean,Cardinalis cardinalis,94230,57384,100,Northern Cardinal,Reference,94230,2.5,60.9,60.6,61.2,2022
+Harvey,2024,Baseline: clean,Cardinalis cardinalis,109014,64545,100,Northern Cardinal,Reference,109014,2.9,59.2,58.9,59.5,2024
+Idalia,2015,Baseline: clean,Onychoprion anaethetus,133,0,100,Bridled Tern,Focal seabird,28783,0.28,0,0,2.8,2015
+Idalia,2022,Baseline: clean,Onychoprion anaethetus,252,0,100,Bridled Tern,Focal seabird,95036,0.92,0,0,1.5,2022
+Idalia,2023,Storm year,Onychoprion anaethetus,216,0,100,Bridled Tern,Focal seabird,103801,1,0,0,1.7,2023 (storm)
+Idalia,2024,Baseline: near miss,Onychoprion anaethetus,163,0,100,Bridled Tern,Focal seabird,113746,1.1,0,0,2.3,2024
+Idalia,2015,Baseline: clean,Fregata magnificens,336,0,100,Magnificent Frigatebird,Focal seabird,28783,0.28,0,0,1.1,2015
+Idalia,2022,Baseline: clean,Fregata magnificens,413,0,100,Magnificent Frigatebird,Focal seabird,95036,0.92,0,0,0.9,2022
+Idalia,2023,Storm year,Fregata magnificens,977,0,100,Magnificent Frigatebird,Focal seabird,103801,1,0,0,0.4,2023 (storm)
+Idalia,2024,Baseline: near miss,Fregata magnificens,566,0,100,Magnificent Frigatebird,Focal seabird,113746,1.1,0,0,0.7,2024
+Idalia,2015,Baseline: clean,Onychoprion fuscatus,114,0,100,Sooty Tern,Focal seabird,28783,0.28,0,0,3.3,2015
+Idalia,2022,Baseline: clean,Onychoprion fuscatus,268,0,100,Sooty Tern,Focal seabird,95036,0.92,0,0,1.4,2022
+Idalia,2023,Storm year,Onychoprion fuscatus,280,0,100,Sooty Tern,Focal seabird,103801,1,0,0,1.4,2023 (storm)
+Idalia,2024,Baseline: near miss,Onychoprion fuscatus,183,0,100,Sooty Tern,Focal seabird,113746,1.1,0,0,2.1,2024
+Idalia,2015,Baseline: clean,Pelecanus occidentalis,1678,0,100,Brown Pelican,Reference,28783,0.28,0,0,0.2,2015
+Idalia,2022,Baseline: clean,Pelecanus occidentalis,4084,8,100,Brown Pelican,Reference,95036,0.92,0.2,0.1,0.4,2022
+Idalia,2023,Storm year,Pelecanus occidentalis,5863,10,100,Brown Pelican,Reference,103801,1,0.2,0.1,0.3,2023 (storm)
+Idalia,2024,Baseline: near miss,Pelecanus occidentalis,4333,27,100,Brown Pelican,Reference,113746,1.1,0.6,0.4,0.9,2024
+Idalia,2015,Baseline: clean,Cardinalis cardinalis,28783,16439,100,Northern Cardinal,Reference,28783,0.28,57.1,56.5,57.7,2015
+Idalia,2022,Baseline: clean,Cardinalis cardinalis,95036,57688,100,Northern Cardinal,Reference,95036,0.92,60.7,60.4,61,2022
+Idalia,2023,Storm year,Cardinalis cardinalis,103801,63470,100,Northern Cardinal,Reference,103801,1,61.1,60.8,61.4,2023 (storm)
+Idalia,2024,Baseline: near miss,Cardinalis cardinalis,113746,67898,100,Northern Cardinal,Reference,113746,1.1,59.7,59.4,60,2024
+Irene,2009,Baseline: near miss,Onychoprion anaethetus,7,0,100,Bridled Tern,Focal seabird,5505,0.75,0,0,35.4,2009
+Irene,2010,Baseline: near miss,Onychoprion anaethetus,1,0,100,Bridled Tern,Focal seabird,6641,0.91,0,0,79.3,2010
+Irene,2011,Storm year,Onychoprion anaethetus,118,0,100,Bridled Tern,Focal seabird,7315,1,0,0,3.2,2011 (storm)
+Irene,2013,Baseline: near miss,Onychoprion anaethetus,5,0,100,Bridled Tern,Focal seabird,12873,1.76,0,0,43.4,2013
+Irene,2014,Baseline: near miss,Onychoprion anaethetus,36,0,100,Bridled Tern,Focal seabird,15849,2.17,0,0,9.6,2014
+Irene,2015,Baseline: clean,Onychoprion anaethetus,115,0,100,Bridled Tern,Focal seabird,20238,2.77,0,0,3.2,2015
+Irene,2009,Baseline: near miss,Fregata magnificens,29,0,100,Magnificent Frigatebird,Focal seabird,5505,0.75,0,0,11.7,2009
+Irene,2010,Baseline: near miss,Fregata magnificens,71,0,100,Magnificent Frigatebird,Focal seabird,6641,0.91,0,0,5.1,2010
+Irene,2011,Storm year,Fregata magnificens,43,1,100,Magnificent Frigatebird,Focal seabird,7315,1,2.3,0.4,12.1,2011 (storm)
+Irene,2013,Baseline: near miss,Fregata magnificens,167,0,100,Magnificent Frigatebird,Focal seabird,12873,1.76,0,0,2.2,2013
+Irene,2014,Baseline: near miss,Fregata magnificens,173,0,100,Magnificent Frigatebird,Focal seabird,15849,2.17,0,0,2.2,2014
+Irene,2015,Baseline: clean,Fregata magnificens,215,0,100,Magnificent Frigatebird,Focal seabird,20238,2.77,0,0,1.8,2015
+Irene,2009,Baseline: near miss,Onychoprion fuscatus,8,0,100,Sooty Tern,Focal seabird,5505,0.75,0,0,32.4,2009
+Irene,2011,Storm year,Onychoprion fuscatus,184,6,100,Sooty Tern,Focal seabird,7315,1,3.3,1.5,6.9,2011 (storm)
+Irene,2013,Baseline: near miss,Onychoprion fuscatus,3,0,100,Sooty Tern,Focal seabird,12873,1.76,0,0,56.2,2013
+Irene,2014,Baseline: near miss,Onychoprion fuscatus,4,0,100,Sooty Tern,Focal seabird,15849,2.17,0,0,49,2014
+Irene,2015,Baseline: clean,Onychoprion fuscatus,88,0,100,Sooty Tern,Focal seabird,20238,2.77,0,0,4.2,2015
+Irene,2009,Baseline: near miss,Pelecanus occidentalis,391,13,100,Brown Pelican,Reference,5505,0.75,3.3,2,5.6,2009
+Irene,2010,Baseline: near miss,Pelecanus occidentalis,512,4,100,Brown Pelican,Reference,6641,0.91,0.8,0.3,2,2010
+Irene,2011,Storm year,Pelecanus occidentalis,539,6,100,Brown Pelican,Reference,7315,1,1.1,0.5,2.4,2011 (storm)
+Irene,2013,Baseline: near miss,Pelecanus occidentalis,869,27,100,Brown Pelican,Reference,12873,1.76,3.1,2.1,4.5,2013
+Irene,2014,Baseline: near miss,Pelecanus occidentalis,1010,0,100,Brown Pelican,Reference,15849,2.17,0,0,0.4,2014
+Irene,2015,Baseline: clean,Pelecanus occidentalis,1128,0,100,Brown Pelican,Reference,20238,2.77,0,0,0.3,2015
+Irene,2009,Baseline: near miss,Cardinalis cardinalis,5505,3116,100,Northern Cardinal,Reference,5505,0.75,56.6,55.3,57.9,2009
+Irene,2010,Baseline: near miss,Cardinalis cardinalis,6641,3700,100,Northern Cardinal,Reference,6641,0.91,55.7,54.5,56.9,2010
+Irene,2011,Storm year,Cardinalis cardinalis,7315,4249,100,Northern Cardinal,Reference,7315,1,58.1,57,59.2,2011 (storm)
+Irene,2013,Baseline: near miss,Cardinalis cardinalis,12873,7454,100,Northern Cardinal,Reference,12873,1.76,57.9,57,58.8,2013
+Irene,2014,Baseline: near miss,Cardinalis cardinalis,15849,8701,100,Northern Cardinal,Reference,15849,2.17,54.9,54.1,55.7,2014
+Irene,2015,Baseline: clean,Cardinalis cardinalis,20238,11337,100,Northern Cardinal,Reference,20238,2.77,56,55.3,56.7,2015
